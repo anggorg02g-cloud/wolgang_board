@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>월강고 게시판</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif; max-width:900px;margin:20px auto;padding:0 12px;}
+    header{display:flex;justify-content:space-between;align-items:center;}
+    .card{border:1px solid #ddd;padding:12px;margin:10px 0;border-radius:6px;}
+    .small{font-size:0.85em;color:#555;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1><a href="{{ url_for('index') }}">월강고 게시판</a></h1>
+    <nav>
+      <a href="{{ url_for('new_post') }}">글쓰기</a> |
+      <a href="{{ url_for('index', cat='홍보') }}">월강고 동아리 홍보</a> |
+      <a href="{{ url_for('index', cat='익명') }}">월강고 익명 게시판</a> |
+      <a href="{{ url_for('admin') }}">관리자</a>
+    </nav>
+  </header>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="card small">
+        {% for m in messages %}<div>{{ m }}</div>{% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</body>
+</html>

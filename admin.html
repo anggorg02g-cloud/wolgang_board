@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>관리자</h2>
+<form method="post">
+  <input type="password" name="password" placeholder="관리자 비밀번호">
+  <input type="hidden" name="action" value="none">
+  <button type="submit">로그인(관리자 기능)</button>
+</form>
+
+<h3>최근 글(최대 100)</h3>
+{% for p in posts %}
+  <div class="card">
+    <div class="small">{{ p.id }} • {{ p.title }} • {{ p.category }} • {{ p.created_at }}</div>
+    <div>{{ p.body[:200] }}</div>
+    <form method="post" style="margin-top:6px;">
+      <input type="hidden" name="password" value="">
+      <input type="hidden" name="post_id" value="{{ p.id }}">
+      <input type="hidden" name="action" value="delete">
+      <!-- 실제 사용 때는 비밀번호 입력을 요구하는 UX로 바꿀 것 -->
+      <button type="submit">삭제(soft)</button>
+    </form>
+  </div>
+{% endfor %}
+{% endblock %}

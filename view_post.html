@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>{{ p.title }}</h2>
+  <div class="small">{{ p.category }} • {{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+  <p>{{ p.body }}</p>
+  {% if p.image %}
+    <img src="{{ url_for('uploaded_file', filename=p.image) }}" style="max-width:100%;height:auto;">
+  {% endif %}
+</div>
+
+<h3>댓글</h3>
+<form method="post">
+  <p><textarea name="body" rows="3" style="width:100%"></textarea></p>
+  <p><button>댓글쓰기</button></p>
+</form>
+
+{% for c in comments %}
+  <div class="card small">{{ c.body }} <div class="small">{{ c.created_at.strftime('%Y-%m-%d %H:%M') }}</div></div>
+{% endfor %}
+{% endblock %}

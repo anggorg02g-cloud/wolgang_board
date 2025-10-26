@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="get" action="{{ url_for('index') }}">
+  <input name="q" value="{{ q }}" placeholder="검색...">
+  <select name="cat">
+    <option value="all" {% if cat=='all' %}selected{% endif %}>전체</option>
+    <option value="익명" {% if cat=='익명' %}selected{% endif %}>익명 게시판</option>
+    <option value="홍보" {% if cat=='홍보' %}selected{% endif %}>동아리 홍보</option>
+  </select>
+  <button>검색</button>
+</form>
+
+<p class="small">총 {{ total }}개 글</p>
+
+{% for p in posts %}
+  <div class="card">
+    <a href="{{ url_for('view_post', post_id=p.id) }}"><h3>{{ p.title }}</h3></a>
+    <div class="small">{{ p.category }} • {{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+    <p>{{ p.body[:200] }}{% if p.body|length > 200 %}...{% endif %}</p>
+  </div>
+{% endfor %}
+
+<div>
+  {% if page>1 %}<a href="{{ url_for('index', page=page-1, q=q, cat=cat) }}">이전</a>{% endif %}
+  <span> {{ page }} / {{ pages }} </span>
+  {% if page<pages %}<a href="{{ url_for('index', page=page+1, q=q, cat=cat) }}">다음</a>{% endif %}
+</div>
+{% endblock %}
